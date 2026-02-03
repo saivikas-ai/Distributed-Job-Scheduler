@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: "jdbc:postgresql://localhost:5432/scheduler_db"
+    username: "postgres"
+    password: "Saivikas@123"
+  jpa:
+    hibernate:
+      ddl-auto: update # Automatically creates the table for us
+    show-sql: true
+  redis:
+    host: "localhost"
+    port: 6379
+redisson:
+  config: |
+    singleServerConfig:
+      address: "redis://127.0.0.1:6379"
+scheduler:
+  batch-size: 50
+  poll-interval-ms: 2000
+  claim-timeout-minutes: 5
+
+
+      # If your Redis is clustered, you'd use clusterServersConfig here
